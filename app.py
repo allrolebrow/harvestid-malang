@@ -11,7 +11,6 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     handlers=[
         logging.StreamHandler(),
-        logging.FileHandler("logs/harvestid.log", encoding="utf-8"),
     ]
 )
 logger = logging.getLogger(__name__)
@@ -47,4 +46,5 @@ def startup():
 
 if __name__ == "__main__":
     startup()
-    app.run(debug=False, host="0.0.0.0", port=5000, use_reloader=False)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=False, host="0.0.0.0", port=port, use_reloader=False)
