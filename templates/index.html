@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HarvestID Malang Raya — Harga Pangan & Cuaca BMKG</title>
+<meta name="description" content="Platform pemantauan harga pangan Malang Raya (Kabupaten Malang + Kota Malang + Kota Batu). Data resmi SI-HARKEPO, PIHPS BI, dan cuaca BMKG. Prediksi harga komoditas.">
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon">🌾</div>
+        <div>
+          <div class="nav-logo-text">Harvest<span class="accent">ID</span> <span style="font-size:0.85rem;font-weight:600;color:#6b7280;">Malang Raya</span></div>
+          <span class="nav-logo-sub">Kab. Malang · Kota Malang · Kota Batu</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/" class="active">🏠 Dashboard</a></li>
+        <li><a href="#cuaca">🌦️ Cuaca BMKG</a></li>
+        <li><a href="#kecamatan">🗺️ Per Kecamatan</a></li>
+        <li><a href="#perbandingan">📊 vs Nasional</a></li>
+        <li><a href="#sumber-data">📁 Sumber Data</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="nav-data-badge">
+          <div class="live-dot"></div>
+          Data Resmi
+        </div>
+        <div class="nav-time" id="live-clock"></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- NOTICE BANNER -->
+<div class="container" style="margin-top:1rem;">
+  <div class="notice-banner">
+    <span class="notice-icon">📋</span>
+    <div>
+      <strong>Transparansi Data:</strong> Harga bersumber dari <strong>SI-HARKEPO Kab. Malang</strong> (10 Apr 2026),
+      <strong>PIHPS Bank Indonesia</strong> (16 Apr 2026), dan <strong>Dinas Kota Malang/Batu</strong>.
+      Cuaca dari <strong>BMKG</strong>. Prediksi harga bersifat indikatif berdasarkan analisis tren.
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="margin-top:1.25rem;">
+  <div class="container">
+    <div class="hero-content">
+      <div>
+        <div class="hero-eyebrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" fill="#4ade80"/></svg>
+          Data Resmi · Malang Raya
+        </div>
+        <h1 class="hero-title">
+          Pantau Harga Pangan<br>
+          <span class="text-yellow">Malang Raya</span><br>
+          Transparan & Akurat
+        </h1>
+        <p class="hero-desc">
+          Harga 16 komoditas pangan strategis untuk
+          <strong style="color:rgba(255,255,255,0.9);">Kabupaten Malang</strong>,
+          <strong style="color:rgba(255,255,255,0.9);">Kota Malang</strong>, dan
+          <strong style="color:rgba(255,255,255,0.9);">Kota Batu</strong>.
+          Dilengkapi prediksi harga & prakiraan cuaca BMKG.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#dashboard" class="btn btn-white">📊 Lihat Harga</a>
+          <a href="#cuaca" class="btn btn-outline-white">🌦️ Cuaca BMKG</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="hero-card-label">Harga Terkini Malang Raya</span>
+          <span class="data-source-tag">SI-HARKEPO</span>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hstat"><div class="hstat-num">16</div><div class="hstat-label">Komoditas</div></div>
+          <div class="hstat"><div class="hstat-num" id="sum-kecamatan">29</div><div class="hstat-label">Kecamatan</div></div>
+          <div class="hstat"><div class="hstat-num">3</div><div class="hstat-label">Wilayah</div></div>
+        </div>
+        <div class="hero-price-list" id="hero-price-list">
+          <div class="skeleton" style="height:34px;margin-bottom:5px;"></div>
+          <div class="skeleton" style="height:34px;margin-bottom:5px;"></div>
+          <div class="skeleton" style="height:34px;margin-bottom:5px;"></div>
+          <div class="skeleton" style="height:34px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCE STRIP -->
+<div class="source-strip">
+  <div class="container">
+    <div class="source-strip-inner">
+      <span class="source-strip-label">Sumber Data</span>
+      <div class="source-pill"><div class="source-dot" style="background:#1e4db7;"></div>SI-HARKEPO Kab. Malang</div>
+      <div class="source-pill"><div class="source-dot" style="background:#16a34a;"></div>PIHPS Bank Indonesia</div>
+      <div class="source-pill"><div class="source-dot" style="background:#d97706;"></div>Dinas Kota Malang & Batu</div>
+      <div class="source-pill"><div class="source-dot" style="background:#7c3aed;"></div>BMKG Cuaca</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY STATS -->
+<section class="section" id="dashboard">
+  <div class="container">
+    <div class="grid-4 reveal" style="margin-bottom:2rem;">
+      <div class="stat-box">
+        <div class="stat-box-num" style="color:#1e4db7;" id="sum-total">—</div>
+        <div class="stat-box-label">Total Komoditas</div>
+        <div class="stat-box-sub">Dipantau hari ini</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num" style="color:#dc2626;" id="sum-naik">—</div>
+        <div class="stat-box-label">Harga Naik</div>
+        <div class="stat-box-sub">vs periode lalu</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num" style="color:#16a34a;" id="sum-turun">—</div>
+        <div class="stat-box-label">Harga Turun</div>
+        <div class="stat-box-sub">vs periode lalu</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num" style="color:#d97706;" id="sum-stabil">—</div>
+        <div class="stat-box-label">Harga Stabil</div>
+        <div class="stat-box-sub">vs periode lalu</div>
+      </div>
+    </div>
+
+    <div class="section-header reveal">
+      <div class="section-eyebrow">— Harga Komoditas Kabupaten Malang</div>
+      <h2 class="section-title">Daftar Harga + Prediksi Arah Harga</h2>
+      <p class="section-sub">Data: SI-HARKEPO · Update: <span id="sum-tanggal">—</span> · Ikon 📈📉➡️ = prediksi minggu depan · Klik kartu untuk lihat grafik histori & prediksi</p>
+    </div>
+
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" data-filter="semua">Semua</button>
+      <button class="filter-tab" data-filter="Serealia">🌾 Serealia</button>
+      <button class="filter-tab" data-filter="Daging">🥩 Daging</button>
+      <button class="filter-tab" data-filter="Telur & Susu">🥚 Telur & Susu</button>
+      <button class="filter-tab" data-filter="Minyak">🫙 Minyak</button>
+      <button class="filter-tab" data-filter="Bumbu">🧂 Bumbu</button>
+      <button class="filter-tab" data-filter="Hortikultura">🌶️ Hortikultura</button>
+    </div>
+
+    <div class="grid-auto reveal" id="komoditas-grid"></div>
+  </div>
+</section>
+
+<!-- CHART + PREDIKSI -->
+<section class="section section-alt" id="chart-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">— Grafik Histori & Prediksi</div>
+      <h2 class="section-title">Histori 6 Minggu + Prediksi 4 Minggu</h2>
+      <p class="section-sub">Pilih komoditas di atas. Garis biru = data historis aktual · Garis oranye putus = prediksi</p>
+    </div>
+    <div class="chart-panel reveal">
+      <div class="chart-panel-header">
+        <div>
+          <div class="chart-title" id="chart-title">Pilih Komoditas</div>
+          <div class="chart-subtitle" id="chart-subtitle">Klik kartu komoditas di atas untuk melihat grafik</div>
+        </div>
+        <div class="chart-summary-pills" id="chart-summary"></div>
+      </div>
+      <div class="chart-container">
+        <canvas id="main-chart"></canvas>
+      </div>
+      <div id="chart-note" style="margin-top:0.75rem;font-size:0.75rem;color:#9ca3af;"></div>
+    </div>
+
+    <!-- PREDIKSI BOX (muncul setelah pilih komoditas) -->
+    <div id="prediksi-box" class="prediksi-box" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- CUACA BMKG -->
+<section class="section" id="cuaca">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">— Prakiraan Cuaca BMKG</div>
+      <h2 class="section-title">Cuaca Malang Raya & Dampak terhadap Pangan</h2>
+      <p class="section-sub">Sumber: BMKG — Badan Meteorologi Klimatologi dan Geofisika · <a href="https://www.bmkg.go.id/" target="_blank" style="color:#2563eb;">bmkg.go.id</a></p>
+    </div>
+    <div class="reveal">
+      <div id="cuaca-widget">
+        <div class="skeleton" style="height:200px;border-radius:14px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WILAYAH MALANG RAYA -->
+<section class="section section-alt" id="wilayah">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">— Malang Raya</div>
+      <h2 class="section-title">Harga per Wilayah: Kab. Malang · Kota Malang · Kota Batu</h2>
+      <p class="section-sub">Perbandingan harga antar wilayah Malang Raya</p>
+    </div>
+    <div class="reveal">
+      <div id="wilayah-tab-bar" class="wilayah-tab-bar"></div>
+      <div class="card">
+        <div class="card-body" id="wilayah-panel">
+          <div class="skeleton" style="height:200px;border-radius:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KECAMATAN TABLE -->
+<section class="section" id="kecamatan">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">— Data Per Kecamatan</div>
+      <h2 class="section-title">Harga di <span id="kec-total">29</span> Kecamatan Malang Raya</h2>
+      <p class="section-sub">Kab. Malang (21 kec) + Kota Malang (5 kec) + Kota Batu (3 kec) · Sumber: SI-HARKEPO + Dinas Kota</p>
+    </div>
+    <div class="card reveal" style="overflow:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Kecamatan</th>
+            <th>Beras Medium</th>
+            <th>Ayam Potong</th>
+            <th>Daging Sapi</th>
+            <th>Telur Broiler</th>
+          </tr>
+        </thead>
+        <tbody id="kec-tbody">
+          <tr><td colspan="5" style="text-align:center;color:#9ca3af;padding:2rem;">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PERBANDINGAN NASIONAL -->
+<section class="section section-alt" id="perbandingan">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">— Perbandingan</div>
+      <h2 class="section-title">Harga Malang vs Nasional</h2>
+      <p class="section-sub">Perbandingan harga lokal (SI-HARKEPO) dengan rata-rata nasional (PIHPS Bank Indonesia, 16 Apr 2026)</p>
+    </div>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:8px;" id="comparison-container">
+      <div class="skeleton" style="height:60px;border-radius:10px;"></div>
+      <div class="skeleton" style="height:60px;border-radius:10px;"></div>
+      <div class="skeleton" style="height:60px;border-radius:10px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMBER DATA -->
+<section class="section" id="sumber-data">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">— Transparansi & Metodologi</div>
+      <h2 class="section-title">Sumber Data yang Digunakan</h2>
+      <p class="section-sub">HarvestID Malang Raya menggunakan 4 sumber data resmi yang dapat diverifikasi publik</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;" class="reveal">
+      <div class="info-panel">
+        <div class="info-panel-icon">🏛️</div>
+        <div class="info-panel-name">SI-HARKEPO</div>
+        <div class="info-panel-fullname">Sistem Harga Kebutuhan Pokok — Kab. Malang</div>
+        <div class="info-panel-desc">Data harga rata-rata kebutuhan pokok per kecamatan di Kabupaten Malang, 16 komoditas di 21 kecamatan.</div>
+        <div class="tag-list"><span class="tag">16 Komoditas</span><span class="tag">21 Kecamatan</span><span class="tag">Sumber Primer</span></div>
+        <a href="https://siharkepo.malangkab.go.id/" target="_blank" class="info-panel-url">↗ siharkepo.malangkab.go.id</a>
+      </div>
+      <div class="info-panel">
+        <div class="info-panel-icon">🏦</div>
+        <div class="info-panel-name">PIHPS BI</div>
+        <div class="info-panel-fullname">Pusat Informasi Harga Pangan — Bank Indonesia</div>
+        <div class="info-panel-desc">Harga pangan strategis nasional, diperbarui setiap hari kerja. Digunakan sebagai benchmark nasional.</div>
+        <div class="tag-list"><span class="tag">Harian</span><span class="tag">Nasional</span><span class="tag">Bank Indonesia</span></div>
+        <a href="https://www.bi.go.id/hargapangan" target="_blank" class="info-panel-url">↗ bi.go.id/hargapangan</a>
+      </div>
+      <div class="info-panel">
+        <div class="info-panel-icon">🏙️</div>
+        <div class="info-panel-name">Dinas Kota</div>
+        <div class="info-panel-fullname">Dinas Kota Malang & Dinas Kota Batu</div>
+        <div class="info-panel-desc">Data harga sembako Kota Malang (sembako.malangkota.go.id) dan Kota Batu, mencakup 5 kecamatan kota dan 3 kecamatan Batu.</div>
+        <div class="tag-list"><span class="tag">Kota Malang</span><span class="tag">Kota Batu</span><span class="tag">8 Kecamatan</span></div>
+        <a href="https://sembako.malangkota.go.id/" target="_blank" class="info-panel-url">↗ sembako.malangkota.go.id</a>
+      </div>
+      <div class="info-panel">
+        <div class="info-panel-icon">🌤️</div>
+        <div class="info-panel-name">BMKG</div>
+        <div class="info-panel-fullname">Badan Meteorologi, Klimatologi, dan Geofisika</div>
+        <div class="info-panel-desc">Prakiraan cuaca dan iklim wilayah Malang Raya. Data valid dan dapat dipercaya dari instansi resmi pemerintah.</div>
+        <div class="tag-list"><span class="tag">Cuaca Harian</span><span class="tag">Prakiraan 7 Hari</span><span class="tag">Resmi Pemerintah</span></div>
+        <a href="https://www.bmkg.go.id/" target="_blank" class="info-panel-url">↗ bmkg.go.id</a>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:1.5rem;">
+      <div class="card-body">
+        <h3 style="font-size:0.95rem;font-weight:700;color:#0a1628;margin-bottom:0.75rem;">📌 Tentang Fitur Prediksi Harga</h3>
+        <div style="font-size:0.85rem;color:#4b5563;line-height:1.7;">
+          <p>Prediksi harga pada platform ini dihasilkan dari analisis tren historis 6 minggu terakhir yang dikombinasikan dengan faktor-faktor musiman (siklus panen, hari besar, pola cuaca). Prediksi ini <strong>bukan merupakan data resmi pemerintah</strong> dan bersifat indikatif.</p>
+          <p style="margin-top:0.5rem;">Faktor yang dipertimbangkan dalam model prediksi: tren harga historis, curah hujan BMKG (dampak pada produksi & distribusi), siklus panen komoditas, dan pola permintaan musiman (Ramadan, Lebaran, dll).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-text">Harvest<span class="accent">ID</span> Malang Raya</div>
+        <p class="footer-tagline">Platform pemantauan harga pangan Malang Raya berbasis data resmi pemerintah. Kab. Malang · Kota Malang · Kota Batu.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="#dashboard">Dashboard Harga</a></li>
+          <li><a href="#chart-section">Grafik & Prediksi</a></li>
+          <li><a href="#cuaca">Cuaca BMKG</a></li>
+          <li><a href="#wilayah">Malang Raya</a></li>
+          <li><a href="#kecamatan">Tabel Kecamatan</a></li>
+          <li><a href="#perbandingan">vs Nasional</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Sumber Data</div>
+        <ul class="footer-links">
+          <li><a href="https://siharkepo.malangkab.go.id/" target="_blank">SI-HARKEPO Kab. Malang</a></li>
+          <li><a href="https://www.bi.go.id/hargapangan" target="_blank">PIHPS Bank Indonesia</a></li>
+          <li><a href="https://panelharga.badanpangan.go.id/" target="_blank">Panel Harga Bapanas</a></li>
+          <li><a href="https://sembako.malangkota.go.id/" target="_blank">Sembako Kota Malang</a></li>
+          <li><a href="https://www.bmkg.go.id/" target="_blank">BMKG Cuaca</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Data Terakhir</div>
+        <ul class="footer-links">
+          <li><a href="#">SI-HARKEPO: 10 Apr 2026</a></li>
+          <li><a href="#">PIHPS BI: 16 Apr 2026</a></li>
+          <li><a href="#">BMKG: 17 Apr 2026</a></li>
+          <li><a href="#">HET Bapanas: 2024</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HarvestID Malang Raya. Data dari instansi pemerintah resmi.</span>
+      <span class="footer-disclaimer">Platform ini tidak berafiliasi dengan pemerintah. Data ditampilkan apa adanya dari sumber resmi untuk kepentingan publik.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

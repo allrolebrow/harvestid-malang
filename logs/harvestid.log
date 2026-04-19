@@ -1,0 +1,72 @@
+2026-04-18 18:46:27,049 [INFO] __main__: === HarvestID Malang Raya v3 Starting ===
+2026-04-18 18:46:27,817 [INFO] fetchers.harga_scraper: Database initialized
+2026-04-18 18:46:27,817 [INFO] __main__: Running initial data update...
+2026-04-18 18:46:27,817 [WARNING] fetchers.scheduler: APScheduler tidak terinstall. Scheduler tidak berjalan.
+2026-04-18 18:46:27,817 [WARNING] fetchers.scheduler: Install dengan: pip install apscheduler
+2026-04-18 18:46:27,817 [INFO] __main__: === App ready ===
+2026-04-18 18:46:27,833 [INFO] fetchers.scheduler: Scheduler: Update cuaca BMKG dimulai...
+2026-04-18 18:46:27,880 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.18.102:5000
+2026-04-18 18:46:27,880 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-04-18 18:46:28,317 [ERROR] fetchers.bmkg_fetcher: Error fetch BMKG 35.07.28.2007: 404 Client Error: Not Found for url: https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=35.07.28.2007
+2026-04-18 18:46:28,317 [WARNING] fetchers.bmkg_fetcher: Gagal fetch kab_malang_singosari, skip.
+2026-04-18 18:46:31,132 [ERROR] fetchers.bmkg_fetcher: Error fetch BMKG 35.79.01.2001: 404 Client Error: Not Found for url: https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=35.79.01.2001
+2026-04-18 18:46:31,132 [WARNING] fetchers.bmkg_fetcher: Gagal fetch kota_batu, skip.
+2026-04-18 18:46:31,132 [INFO] fetchers.scheduler: Scheduler: Cuaca BMKG berhasil diupdate
+2026-04-18 18:46:31,147 [INFO] fetchers.scheduler: Scheduler: Update harga dimulai...
+2026-04-18 18:46:31,179 [INFO] fetchers.harga_scraper: Database initialized
+2026-04-18 18:46:31,195 [INFO] fetchers.harga_scraper: Scraping SI-HARKEPO: https://siharkepo.malangkab.go.id/Home/tableHarga
+2026-04-18 18:46:31,984 [INFO] fetchers.harga_scraper: SI-HARKEPO: 32 komoditas berhasil di-scrape
+2026-04-18 18:46:31,999 [INFO] fetchers.harga_scraper: Update selesai: 16/16 dari SI-HARKEPO
+2026-04-18 18:46:31,999 [INFO] fetchers.scheduler: Scheduler: 16 komoditas berhasil diupdate
+2026-04-18 18:46:31,999 [INFO] fetchers.scheduler: Scheduler: Update prediksi dimulai...
+2026-04-18 18:46:31,999 [INFO] fetchers.scheduler: Scheduler: Prediksi berhasil diupdate
+2026-04-18 18:46:54,710 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:54] "GET / HTTP/1.1" 200 -
+2026-04-18 18:46:54,984 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:54] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-04-18 18:46:55,000 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:55] "GET /static/js/main.js HTTP/1.1" 200 -
+2026-04-18 18:46:55,280 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:55] "GET /api/harga HTTP/1.1" 200 -
+2026-04-18 18:46:55,280 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:55] "GET /api/wilayah HTTP/1.1" 200 -
+2026-04-18 18:46:55,285 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:55] "GET /api/cuaca HTTP/1.1" 200 -
+2026-04-18 18:46:55,285 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:55] "GET /api/ringkasan HTTP/1.1" 200 -
+2026-04-18 18:46:55,285 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:55] "GET /api/kecamatan HTTP/1.1" 200 -
+2026-04-18 18:46:55,293 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:55] "GET /api/nasional HTTP/1.1" 200 -
+2026-04-18 18:46:56,009 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:46:56] "GET /api/histori/beras_medium HTTP/1.1" 200 -
+2026-04-18 18:48:40,979 [INFO] werkzeug: 127.0.0.1 - - [18/Apr/2026 18:48:40] "GET /api/histori/beras_mentari HTTP/1.1" 200 -
+2026-04-19 19:08:08,938 [INFO] __main__: === HarvestID Malang Raya v3 Starting ===
+2026-04-19 19:08:12,658 [INFO] fetchers.harga_scraper: Database initialized
+2026-04-19 19:08:12,676 [INFO] __main__: Running initial data update...
+2026-04-19 19:08:12,679 [WARNING] fetchers.scheduler: APScheduler tidak terinstall. Scheduler tidak berjalan.
+2026-04-19 19:08:12,679 [WARNING] fetchers.scheduler: Install dengan: pip install apscheduler
+2026-04-19 19:08:12,679 [INFO] __main__: === App ready ===
+2026-04-19 19:08:12,696 [INFO] fetchers.scheduler: Scheduler: Update cuaca BMKG dimulai...
+2026-04-19 19:08:12,887 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.18.102:5000
+2026-04-19 19:08:12,896 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-04-19 19:08:15,907 [ERROR] fetchers.bmkg_fetcher: Error fetch BMKG 35.07.28.2007: 404 Client Error: Not Found for url: https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=35.07.28.2007
+2026-04-19 19:08:15,907 [WARNING] fetchers.bmkg_fetcher: Gagal fetch kab_malang_singosari, skip.
+2026-04-19 19:08:21,257 [ERROR] fetchers.bmkg_fetcher: Error fetch BMKG 35.79.01.2001: 404 Client Error: Not Found for url: https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=35.79.01.2001
+2026-04-19 19:08:21,257 [WARNING] fetchers.bmkg_fetcher: Gagal fetch kota_batu, skip.
+2026-04-19 19:08:21,257 [INFO] fetchers.scheduler: Scheduler: Cuaca BMKG berhasil diupdate
+2026-04-19 19:08:21,257 [INFO] fetchers.scheduler: Scheduler: Update harga dimulai...
+2026-04-19 19:08:21,308 [INFO] fetchers.harga_scraper: Database initialized
+2026-04-19 19:08:21,308 [INFO] fetchers.harga_scraper: Scraping SI-HARKEPO: https://siharkepo.malangkab.go.id/Home/tableHarga
+2026-04-19 19:08:23,317 [INFO] fetchers.harga_scraper: SI-HARKEPO: 32 komoditas berhasil di-scrape
+2026-04-19 19:08:23,324 [INFO] fetchers.harga_scraper: Update selesai: 16/16 dari SI-HARKEPO
+2026-04-19 19:08:23,324 [INFO] fetchers.scheduler: Scheduler: 16 komoditas berhasil diupdate
+2026-04-19 19:08:23,340 [INFO] fetchers.scheduler: Scheduler: Update prediksi dimulai...
+2026-04-19 19:08:23,341 [INFO] fetchers.scheduler: Scheduler: Prediksi berhasil diupdate
+2026-04-19 19:08:25,977 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:25] "GET / HTTP/1.1" 200 -
+2026-04-19 19:08:26,437 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:26] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-04-19 19:08:26,497 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:26] "GET /static/js/main.js HTTP/1.1" 200 -
+2026-04-19 19:08:26,987 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:26] "GET /api/harga HTTP/1.1" 200 -
+2026-04-19 19:08:26,987 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:26] "GET /api/ringkasan HTTP/1.1" 200 -
+2026-04-19 19:08:27,005 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:27] "GET /api/wilayah HTTP/1.1" 200 -
+2026-04-19 19:08:27,012 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:27] "GET /api/cuaca HTTP/1.1" 200 -
+2026-04-19 19:08:27,014 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:27] "GET /api/kecamatan HTTP/1.1" 200 -
+2026-04-19 19:08:27,019 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:27] "GET /api/nasional HTTP/1.1" 200 -
+2026-04-19 19:08:27,472 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:27] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-19 19:08:27,642 [INFO] werkzeug: 127.0.0.1 - - [19/Apr/2026 19:08:27] "GET /api/histori/beras_medium HTTP/1.1" 200 -
